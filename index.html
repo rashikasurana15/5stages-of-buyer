@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Stages of Buyer Awareness — @raashikaaaaaa</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --card: #141414;
+    --card2: #1e1e1e;
+    --border: #2a2a2a;
+    --pink: #ff4d8d;
+    --text: #f0f0f0;
+    --muted: #888;
+    --green: #22c55e;
+    --red: #ef4444;
+    --orange: #f97316;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-left {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--pink);
+    letter-spacing: -0.3px;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .follow-btn {
+    background: var(--pink);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 16px;
+    border-radius: 100px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s;
+  }
+  .follow-btn:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    padding: 60px 32px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--pink);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--pink); }
+  .hero p {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* STAGE TABS */
+  .tabs-wrap {
+    max-width: 900px;
+    margin: 0 auto 32px;
+    padding: 0 32px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab:hover { border-color: var(--pink); color: var(--text); }
+  .tab.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+  /* STAGE CARDS */
+  .stages {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .stage-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: none;
+  }
+  .stage-card.visible { display: block; }
+
+  .stage-header {
+    padding: 28px 32px 24px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 20px;
+  }
+  .stage-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--border);
+    letter-spacing: -2px;
+  }
+  .stage-meta { }
+  .stage-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .stage-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .stage-def {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .stage-badge {
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .stage-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .info-block {
+    padding: 24px 28px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .info-block:nth-child(even) { border-right: none; }
+  .info-block:nth-last-child(-n+2) { border-bottom: none; }
+
+  .info-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .info-label .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    flex-shrink: 0;
+  }
+  .info-value {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .info-value strong {
+    color: var(--pink);
+    font-weight: 500;
+  }
+
+  /* EXAMPLES SECTION */
+  .examples-section {
+    padding: 24px 28px;
+    border-top: 1px solid var(--border);
+  }
+  .examples-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .examples-label .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .example-chip {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--text);
+    position: relative;
+  }
+  .example-chip::before {
+    content: '"';
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--pink);
+    display: block;
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  /* PSYCHOLOGY PILLS */
+  .psych-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pill {
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* ALL STAGES OVERVIEW */
+  .overview-section {
+    max-width: 900px;
+    margin: 48px auto 0;
+    padding: 0 32px;
+  }
+  .overview-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .overview-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    text-align: center;
+  }
+  .overview-card:hover { border-color: var(--pink); }
+  .overview-card.active { border-color: var(--pink); }
+  .ov-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .ov-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  .footer {
+    max-width: 900px;
+    margin: 60px auto 0;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-text {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .footer-text a { color: var(--pink); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .header { padding: 14px 16px; }
+    .hero { padding: 40px 16px 32px; }
+    .tabs-wrap, .stages, .overview-section, .footer { padding: 0 16px; }
+    .stage-header { grid-template-columns: auto 1fr; }
+    .stage-badge { display: none; }
+    .stage-body { grid-template-columns: 1fr; }
+    .info-block { border-right: none !important; }
+    .info-block:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .info-block:last-child { border-bottom: none; }
+    .overview-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stage-num { font-size: 36px; }
+    .stage-name { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">5 stages of buyer awareness</div>
+  <div class="header-right">
+    <span>by @raashikaaaaaa</span>
+    <a href="https://instagram.com/raashikaaaaaa" target="_blank" class="follow-btn">follow</a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">day 9 · marketing from scratch</div>
+  <h1>your buyer goes through <span>5 stages</span> before they pay you</h1>
+  <p>most brands only show up at stage 5 and wonder why nobody buys. here's what to do at every single stage.</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showStage(0)">01 · unaware</div>
+    <div class="tab" onclick="showStage(1)">02 · problem aware</div>
+    <div class="tab" onclick="showStage(2)">03 · solution aware</div>
+    <div class="tab" onclick="showStage(3)">04 · product aware</div>
+    <div class="tab" onclick="showStage(4)">05 · most aware</div>
+  </div>
+</div>
+
+<!-- STAGES -->
+<div class="stages">
+
+  <!-- STAGE 1 -->
+  <div class="stage-card visible" id="stage-0">
+    <div class="stage-header">
+      <div class="stage-num">01</div>
+      <div class="stage-meta">
+        <div class="stage-label" style="color:#888">stage one</div>
+        <div class="stage-name">unaware</div>
+        <div class="stage-def">they don't know they have a problem. everything feels fine to them. you can't sell here — you can only disrupt.</div>
+      </div>
+      <div class="stage-badge" style="background:#1e1e1e; border:1px solid #2a2a2a; color:#888">coldest audience</div>
+    </div>
+    <div class="stage-body">
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what they're thinking</div>
+        <div class="info-value">"everything seems fine. i don't need anything right now."</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>your content goal</div>
+        <div class="info-value"><strong>pattern interrupt.</strong> stop the scroll. make them question something they've never questioned before.</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>psychology behind it</div>
+        <div class="info-value">
+          <div class="psych-pills">
+            <span class="pill">pattern interrupt</span>
+            <span class="pill">information gap</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what NOT to do</div>
+        <div class="info-value" style="color:#ef4444">never pitch here. no offer, no CTA to buy. they don't even know the problem exists yet.</div>
+      </div>
+    </div>
+    <div class="examples-section">
+      <div class="examples-label"><span class="dot"></span>content examples that work</div>
+      <div class="examples-grid">
+        <div class="example-chip">you've been drinking water wrong your whole life</div>
+        <div class="example-chip">your instagram page is bleeding followers and you don't even know why</div>
+        <div class="example-chip">the reason your content gets zero saves has nothing to do with the quality</div>
+        <div class="example-chip">most people waste 3 hours a day on this without realising it</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2 -->
+  <div class="stage-card" id="stage-1">
+    <div class="stage-header">
+      <div class="stage-num">02</div>
+      <div class="stage-meta">
+        <div class="stage-label" style="color:#888">stage two</div>
+        <div class="stage-name">problem aware</div>
+        <div class="stage-def">they know something feels off but can't name it. they're searching for words to describe what's wrong. give them those words.</div>
+      </div>
+      <div class="stage-badge" style="background:#1e1e1e; border:1px solid #2a2a2a; color:#888">warming up</div>
+    </div>
+    <div class="stage-body">
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what they're thinking</div>
+        <div class="info-value">"why isn't this working? something is wrong but i can't figure out what."</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>your content goal</div>
+        <div class="info-value"><strong>name the pain.</strong> show them what ignoring it is costing them. the more specific you are, the more seen they feel.</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>psychology behind it</div>
+        <div class="info-value">
+          <div class="psych-pills">
+            <span class="pill">loss aversion</span>
+            <span class="pill">pain framing</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what NOT to do</div>
+        <div class="info-value" style="color:#ef4444">don't offer a solution yet. naming the pain IS the value here. jumping to solutions too early loses trust.</div>
+      </div>
+    </div>
+    <div class="examples-section">
+      <div class="examples-label"><span class="dot"></span>content examples that work</div>
+      <div class="examples-grid">
+        <div class="example-chip">people who skip this one step end up spending 3x more than they need to</div>
+        <div class="example-chip">if your reels aren't converting, it's probably not the hook — it's this</div>
+        <div class="example-chip">every day you go without a system is a day you're leaving money on the table</div>
+        <div class="example-chip">here's exactly what bad positioning is costing your business every single month</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3 -->
+  <div class="stage-card" id="stage-2">
+    <div class="stage-header">
+      <div class="stage-num">03</div>
+      <div class="stage-meta">
+        <div class="stage-label" style="color:#888">stage three</div>
+        <div class="stage-name">solution aware</div>
+        <div class="stage-def">they know solutions exist and they're comparing options. they're not asking "do i need this?" — they're asking "which one is best?"</div>
+      </div>
+      <div class="stage-badge" style="background:rgba(249,115,22,0.1); border:1px solid rgba(249,115,22,0.3); color:#f97316">comparing</div>
+    </div>
+    <div class="stage-body">
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what they're thinking</div>
+        <div class="info-value">"which option is actually the best? who can i trust here?"</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>your content goal</div>
+        <div class="info-value"><strong>build trust and authority.</strong> use social proof, specific results, and insights nobody else is sharing.</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>psychology behind it</div>
+        <div class="info-value">
+          <div class="psych-pills">
+            <span class="pill">social proof</span>
+            <span class="pill">authority bias</span>
+            <span class="pill">reciprocity</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what NOT to do</div>
+        <div class="info-value" style="color:#ef4444">don't be vague. "i help businesses grow" means nothing here. specificity is what builds authority.</div>
+      </div>
+    </div>
+    <div class="examples-section">
+      <div class="examples-label"><span class="dot"></span>content examples that work</div>
+      <div class="examples-grid">
+        <div class="example-chip">how i helped a client go from 0 to 50k reach in 30 days — the exact strategy</div>
+        <div class="example-chip">i reviewed 10 brand pages this week. here's the one thing every failing one had in common</div>
+        <div class="example-chip">the actual difference between a content strategy that converts and one that just gets views</div>
+        <div class="example-chip">free resource: the exact framework i use for every client audit (comment "audit" to get it)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 4 -->
+  <div class="stage-card" id="stage-3">
+    <div class="stage-header">
+      <div class="stage-num">04</div>
+      <div class="stage-meta">
+        <div class="stage-label" style="color:#ff4d8d">stage four</div>
+        <div class="stage-name">product aware</div>
+        <div class="stage-def">they know you exist. they've seen you before. now they're deciding if they like and trust you enough to choose you over everyone else.</div>
+      </div>
+      <div class="stage-badge" style="background:rgba(255,77,141,0.1); border:1px solid rgba(255,77,141,0.3); color:#ff4d8d">deciding on YOU</div>
+    </div>
+    <div class="stage-body">
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what they're thinking</div>
+        <div class="info-value">"will this actually work for me? i like them but i'm not 100% sure yet."</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>your content goal</div>
+        <div class="info-value"><strong>reduce doubt.</strong> they're not choosing the offer anymore — they're choosing you as a person. show them who you are.</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>psychology behind it</div>
+        <div class="info-value">
+          <div class="psych-pills">
+            <span class="pill">liking principle</span>
+            <span class="pill">mere exposure effect</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what NOT to do</div>
+        <div class="info-value" style="color:#ef4444">don't go quiet here. most people slow down at this stage — that's exactly when you need to show up more.</div>
+      </div>
+    </div>
+    <div class="examples-section">
+      <div class="examples-label"><span class="dot"></span>content examples that work</div>
+      <div class="examples-grid">
+        <div class="example-chip">testimonials and screenshots from past clients — let them do the talking for you</div>
+        <div class="example-chip">behind the scenes of how you actually work — your process, your thinking, your setup</div>
+        <div class="example-chip">before and after results — what it looked like before working with you vs. after</div>
+        <div class="example-chip">your story — why you do this, what you've figured out, what makes you different</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 5 -->
+  <div class="stage-card" id="stage-4">
+    <div class="stage-header">
+      <div class="stage-num">05</div>
+      <div class="stage-meta">
+        <div class="stage-label" style="color:#22c55e">stage five</div>
+        <div class="stage-name">most aware</div>
+        <div class="stage-def">they're ready to buy. they just need one final push. this is where a single well-timed reason to act NOW makes all the difference.</div>
+      </div>
+      <div class="stage-badge" style="background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); color:#22c55e">ready to buy</div>
+    </div>
+    <div class="stage-body">
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what they're thinking</div>
+        <div class="info-value">"i'm almost in. i just need a reason to do it right now instead of later."</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>your content goal</div>
+        <div class="info-value"><strong>create urgency.</strong> give them a concrete reason to act today. deadlines, limited spots, price increases — they all work.</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>psychology behind it</div>
+        <div class="info-value">
+          <div class="psych-pills">
+            <span class="pill">scarcity</span>
+            <span class="pill">anchoring</span>
+            <span class="pill">commitment consistency</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><span class="dot"></span>what NOT to do</div>
+        <div class="info-value" style="color:#ef4444">don't use fake urgency. "only 3 spots left" when you always have spots destroys trust. make it real.</div>
+      </div>
+    </div>
+    <div class="examples-section">
+      <div class="examples-label"><span class="dot"></span>content examples that work</div>
+      <div class="examples-grid">
+        <div class="example-chip">offer ends tonight at midnight — after that the price goes up</div>
+        <div class="example-chip">only 3 spots left this month — once they're gone, next intake is in 6 weeks</div>
+        <div class="example-chip">i'm raising my prices on friday. this is the last time you can get in at this rate</div>
+        <div class="example-chip">if you've been sitting on this — this is your sign. dm me "ready" before the weekend</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- OVERVIEW -->
+<div class="overview-section">
+  <div class="overview-title">quick overview</div>
+  <div class="overview-grid">
+    <div class="overview-card active" id="ov-0" onclick="showStage(0)">
+      <div class="ov-num" style="color:#555">01</div>
+      <div class="ov-name">unaware</div>
+    </div>
+    <div class="overview-card" id="ov-1" onclick="showStage(1)">
+      <div class="ov-num" style="color:#888">02</div>
+      <div class="ov-name">problem aware</div>
+    </div>
+    <div class="overview-card" id="ov-2" onclick="showStage(2)">
+      <div class="ov-num" style="color:#f97316">03</div>
+      <div class="ov-name">solution aware</div>
+    </div>
+    <div class="overview-card" id="ov-3" onclick="showStage(3)">
+      <div class="ov-num" style="color:#ff4d8d">04</div>
+      <div class="ov-name">product aware</div>
+    </div>
+    <div class="overview-card" id="ov-4" onclick="showStage(4)">
+      <div class="ov-num" style="color:#22c55e">05</div>
+      <div class="ov-name">most aware</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-text">built by <a href="https://instagram.com/raashikaaaaaa" target="_blank">@raashikaaaaaa</a> · day 9 of marketing from scratch</div>
+  <a href="https://instagram.com/raashikaaaaaa" target="_blank" class="follow-btn">follow for more</a>
+</div>
+
+<script>
+  function showStage(index) {
+    document.querySelectorAll('.stage-card').forEach((c, i) => {
+      c.classList.toggle('visible', i === index);
+    });
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      t.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.overview-card').forEach((o, i) => {
+      o.classList.toggle('active', i === index);
+    });
+  }
+</script>
+
+</body>
+</html>
